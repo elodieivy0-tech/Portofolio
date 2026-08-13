@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Gothic & Grunge</title>
+  <!-- Google Fonts: Cinzel Decorative untuk kesan Gothic & Montserrat untuk teks utama -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* RESET & VARIABLE */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg-color: #08080a;
+      --card-bg: rgba(20, 10, 12, 0.85);
+      --red-main: #8b0000;
+      --red-bright: #dc143c;
+      --red-dark: #3a0007;
+      --text-color: #e0d8d8;
+      --text-muted: #998888;
+      --border-color: #4a0e17;
+      --font-gothic: 'Cinzel Decorative', serif;
+      --font-body: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      /* Efek tekstur grunge gelap menggunakan gradient radial */
+      background-image: 
+        radial-gradient(circle at 50% 20%, rgba(139, 0, 0, 0.15), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(58, 0, 7, 0.25), transparent 50%),
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.3) 3px, rgba(0, 0, 0, 0.3) 4px);
+    }
+
+    /* TYPOGRAPHY & UTILS */
+    h1, h2, h3 {
+      font-family: var(--font-gothic);
+      letter-spacing: 2px;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+      text-shadow: 0 0 10px var(--red-main);
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--red-bright), transparent);
+      margin: 10px auto 0;
+    }
+
+    section {
+      padding: 100px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* NAVIGATION */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(8, 8, 10, 0.95);
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .logo {
+      font-family: var(--font-gothic);
+      font-size: 1.5rem;
+      color: var(--red-bright);
+      text-decoration: none;
+      text-shadow: 0 0 8px rgba(220, 20, 60, 0.6);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover {
+      color: var(--red-bright);
+      text-shadow: 0 0 10px var(--red-bright);
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: transparent;
+      color: var(--text-color);
+      border: 1px solid var(--red-main);
+      font-family: var(--font-body);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-decoration: none;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+      box-shadow: inset 0 0 0 0 var(--red-main);
+    }
+
+    .btn:hover {
+      color: #fff;
+      box-shadow: inset 0 0 15px var(--red-main);
+      border-color: var(--red-bright);
+      text-shadow: 0 0 8px #fff;
+    }
+
+    /* 1. HERO SECTION */
+    #hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-top: 80px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.9rem;
+      letter-spacing: 5px;
+      color: var(--red-bright);
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      line-height: 1.2;
+      background: linear-gradient(180deg, #fff 40%, var(--red-main) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 15px rgba(139, 0, 0, 0.5));
+    }
+
+    .hero-description {
+      max-width: 600px;
+      color: var(--text-muted);
+      margin-bottom: 35px;
+      font-size: 1rem;
+    }
+
+    /* 2. ABOUT SECTION */
+    .about-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 40px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+
+    /* Efek sudut grunge */
+    .about-container::before {
+      content: '';
+      position: absolute;
+      top: -5px; left: -5px; right: -5px; bottom: -5px;
+      border: 1px solid rgba(139, 0, 0, 0.3);
+      pointer-events: none;
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+      color: var(--text-muted);
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .skill-tag {
+      background: var(--red-dark);
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    /* 3. PROJECT SECTION */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 25px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--red-bright);
+      box-shadow: 0 10px 25px rgba(139, 0, 0, 0.4);
+    }
+
+    .project-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .project-link {
+      color: var(--red-bright);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 4. CONTACT SECTION */
+    .contact-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 40px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      background: #08080a;
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      font-family: var(--font-body);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--red-bright);
+      box-shadow: 0 0 8px rgba(220, 20, 60, 0.3);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.2rem;
+      }
+
+      .about-container {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+      
+      .nav-links a {
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <nav>
+      <a href="#hero" class="logo">ivy letham <ul class="nav-links">
+        <li><a href="#hero">home</a></li>
+        <li><a href="#about">about</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section id="hero">
+    <p class="hero-subtitle">Creative Developer & Designer</p>
+    <h1 class="hero-title">CORDELIA ELODIE RIZAL</h1>
+    <p class="hero-description">
+      I’m a junior developer passionate about building responsive, functional, and user-friendly web applications. I’m continuously developing my technical skills through real-world projects and am ready to create impactful digital solutions.</p>
+    <a href="#projects" class="btn"></a>
+  </section>
+
+  <!-- 2. ABOUT SECTION -->
+  <section id="about">
+    <h2 class="section-title">all about me</h2>
+    <div class="about-container">
+      <div class="about-text">
+        <p>
+          i am a programmer who specializes in making websites and apps       </p>
+        <p>
+          im a cinephile and i really love pop culture, poetry, cinema, and music
+        </p>
+      </div>
+      <div class="skills-wrapper">
+        <h3>what i do</h3>
+        <div class="skills-list">
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">python</span>
+          <span class="skill-tag">css</span>
+          <span class="skill-tag">scratch</span>
+          <span class="skill-tag">c++</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PROJECT SECTION -->
+  <section id="projects">
+    <h2 class="section-title">interests</h2>
+    <div class="project-grid">
+      <!-- Project 1 -->
+      <div class="project-card">
+        <h3>movies</h3>
+        <p>i love having a passion for movies and movie making and it's cinematics</p>
+        <a href="#" class="project-link">more info &rarr;</a>
+      </div>
+      <!-- Project 2 -->
+      <div class="project-card">
+        <h3>music</h3>
+        <p>having a big ambition about music and its meaning</p>
+        <a href="#" class="project-link">more info &rarr;</a>
+      </div>
+      <!-- Project 3 -->
+      <div class="project-card">
+        <h3>poetry</h3>
+        <p>loving poetry and its meanings</p>
+        <a href="#" class="project-link">more info &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CONTACT SECTION -->
+  <section id="contact">
+    <h2 class="section-title">contact me</h2>
+    <div class="contact-container">
+      <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Pesan terkirim!');">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" required placeholder="input your name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" required placeholder="email@domain.com">
+        </div>
+        <div class="form-group">
+          <label for="message">message</label>
+          <textarea id="message" rows="5" required placeholder="write your message.."></textarea>
+        </div>
+        <button type="submit" class="btn" style="width: 100%;">send</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; bad art is more tragically beautiful than good art cause it documents human failure. -tristan rêveur</p>
+  </footer>
+
+</body>
+</html>
